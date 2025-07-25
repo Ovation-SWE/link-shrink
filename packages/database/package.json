@@ -1,0 +1,27 @@
+{
+  "name": "@link-shrink/database",
+  "version": "1.0.0",
+  "description": "Database models and migrations for link-shrink",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "migrate:create": "node -r tsx/register src/scripts/createMigration.ts",
+    "migrate:up": "node -r tsx/register src/scripts/runMigrations.ts up",
+    "migrate:down": "node -r tsx/register src/scripts/runMigrations.ts down",
+    "seed": "node -r tsx/register src/scripts/seed.ts",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@link-shrink/shared": "workspace:*",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/pg": "^8.10.9",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}
